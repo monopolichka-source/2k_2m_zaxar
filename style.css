@@ -1,0 +1,56 @@
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#111214;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:1015px;
+  transform:translate(-50%,-50%) scale(var(--s,1));user-select:none;-webkit-user-select:none}
+.p{position:absolute;display:block;max-width:none;pointer-events:none}
+
+/* пары on/off */
+.pair .on{opacity:0;transition:opacity .12s}
+.pair .off{opacity:1}
+.pair.lit .on{opacity:1}
+#lost.lit .on{animation:pulse 1.1s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.62}50%{opacity:1}}
+
+/* кликабельные зоны */
+.hit{position:absolute;background:none;border:0;border-radius:6px;cursor:pointer}
+.hit:focus-visible,.knob:focus-visible{outline:2px solid #D99C53;outline-offset:2px}
+
+/* переключатели */
+.sw .on{opacity:0}
+.sw .light{opacity:0;transition:opacity .45s ease .1s}
+.sw[data-on="1"] .off{opacity:0}
+.sw[data-on="1"] .on{opacity:1}
+.sw[data-on="1"] .light{opacity:1}
+.rb img{transition:filter .3s}
+.rb[data-on="0"] img{filter:grayscale(1) brightness(.42)}
+.rb.tele[data-on="1"] img{filter:drop-shadow(0 0 9px rgba(236,176,103,.55))}
+.rb.scan[data-on="1"] img{filter:drop-shadow(0 0 9px rgba(135,185,125,.55))}
+.st{font:500 9.5px/12px "IBM Plex Mono",monospace;letter-spacing:.16em;text-align:center;color:#77786C;transition:color .3s}
+.st.amber{color:#D99C53}.st.green{color:#87B97D}
+
+/* радар */
+#radar{transition:opacity .6s,filter .6s}
+#radar.dim{opacity:.3;filter:brightness(.55) saturate(.5)}
+.scr{opacity:0;transition:opacity .35s ease}
+.scr.vis{opacity:1}
+#sweep{transform-origin:240px 240px;will-change:transform;transition:opacity .8s}
+#track{transition:opacity .5s}
+#track.hid,#sweep.hid{opacity:0}
+
+/* ручки */
+.knob{position:absolute;width:118px;height:118px;cursor:ns-resize;touch-action:none;border-radius:50%}
+.knob .pot{will-change:transform}
+.knob .son{-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+
+/* текстовые значения */
+.val{font:500 18px/20px "IBM Plex Mono",monospace;letter-spacing:.08em;color:#E8E4D4;white-space:nowrap}
+.val.green{color:#C9E6B0}
+.val.amber{color:#F0B060;font-size:13px;letter-spacing:.06em}
+.val.ctr{text-align:center}
+.val.right{text-align:right}
+
+/* табло дистанции */
+.flick .dg{animation:fl .18s steps(2) infinite}
+@keyframes fl{50%{opacity:.35}}
+
+@media (prefers-reduced-motion:reduce){#lost.lit .on{animation:none}.flick .dg{animation:none}}

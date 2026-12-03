@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ВОЯДЖЕР-1: КАНАЛ ЗЕМЛЯ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <img class="p" src="assets/chassis.svg" alt="" style="left:0;top:0">
+
+  <!-- Табло: дистанция аппарата (десятичная точка и «АЕ» уже есть в chassis.svg) -->
+  <img class="p dg" id="dg0" src="assets/Seven-segment_digit_1.svg" alt="" style="left:81px;top:165px">
+  <img class="p dg" id="dg1" src="assets/Seven-segment_digit_6.svg" alt="" style="left:135.5px;top:165px">
+  <img class="p dg" id="dg2" src="assets/Seven-segment_digit_6.svg" alt="" style="left:190px;top:165px">
+  <img class="p dg" id="dg3" src="assets/Seven-segment_digit_4.svg" alt="" style="left:252px;top:165px">
+
+  <!-- Статус канала -->
+  <div class="pair" id="carrier">
+    <img class="p off" src="assets/CARRIER_off.svg" alt="" style="left:551.5px;top:160.5px">
+    <img class="p on" src="assets/CARRIER_on.svg" alt="Несущая" style="left:551.5px;top:160.5px">
+  </div>
+  <div class="pair" id="drift">
+    <img class="p off" src="assets/DRIFT_off.svg" alt="" style="left:794.5px;top:160.5px">
+    <img class="p on" src="assets/DRIFT_on.svg" alt="Дрейф" style="left:794.5px;top:160.5px">
+  </div>
+  <div class="pair" id="echo">
+    <img class="p off" src="assets/ECHO_off.svg" alt="" style="left:1037.5px;top:160.5px">
+    <img class="p on" src="assets/ECHO_on.svg" alt="Эхо" style="left:1037.5px;top:160.5px">
+  </div>
+  <div class="pair" id="lost">
+    <img class="p off" src="assets/LOST_SIGNAL_off.svg" alt="" style="left:1287.5px;top:167.5px">
+    <img class="p on" src="assets/LOST_SIGNAL_on.svg" alt="Потеря сигнала" style="left:1267.5px;top:130.3px">
+  </div>
+  <button class="hit" id="lostHit" aria-label="Имитировать потерю сигнала" style="left:1288px;top:168px;width:223px;height:61px"></button>
+
+  <!-- Источники сигнала -->
+  <div class="sw" id="sw1" data-on="1">
+    <img class="p off" src="assets/off.svg" alt="" style="left:75.3px;top:394.9px;width:112.2px">
+    <img class="p on" src="assets/on.svg" alt="" style="left:75.3px;top:394.9px;width:112.2px">
+    <img class="p light" src="assets/оn-light.svg" alt="" style="left:48px;top:371.4px;width:165.7px">
+  </div>
+  <div class="sw" id="sw2" data-on="0">
+    <img class="p off" src="assets/off.svg" alt="" style="left:217.8px;top:394.9px;width:112.2px">
+    <img class="p on" src="assets/on.svg" alt="" style="left:217.8px;top:394.9px;width:112.2px">
+    <img class="p light" src="assets/оn-light.svg" alt="" style="left:190.5px;top:371.4px;width:165.7px">
+  </div>
+  <div class="rb tele" id="sw3" data-on="1"><img class="p" src="assets/TELEMETRY.svg" alt="" style="left:96px;top:568px"></div>
+  <div class="rb scan" id="sw4" data-on="1"><img class="p" src="assets/AUTO_SCAN.svg" alt="" style="left:238px;top:568px"></div>
+  <button class="hit" data-sw="sw1" aria-pressed="true" aria-label="Гул" style="left:65px;top:367px;width:132px;height:153px"></button>
+  <button class="hit" data-sw="sw2" aria-pressed="false" aria-label="Солнечный ветер" style="left:207px;top:367px;width:133px;height:153px"></button>
+  <button class="hit" data-sw="sw3" aria-pressed="true" aria-label="Телеметрия" style="left:65px;top:537px;width:132px;height:153px"></button>
+  <button class="hit" data-sw="sw4" aria-pressed="true" aria-label="Автопоиск" style="left:207px;top:537px;width:133px;height:153px"></button>
+  <div class="p st" id="st1" style="left:65px;top:495px;width:132px">ВКЛЮЧЕНО</div>
+  <div class="p st" id="st2" style="left:207px;top:495px;width:133px">ОЖИДАНИЕ</div>
+  <div class="p st" id="st3" style="left:65px;top:665px;width:132px">ГОТОВО</div>
+  <div class="p st" id="st4" style="left:207px;top:665px;width:133px">АКТИВЕН</div>
+
+  <!-- Шина модуляции -->
+  <svg class="p" id="wave" width="246" height="108" viewBox="0 0 246 108" style="left:78px;top:763px"><path d="" fill="none" stroke="#F0A64A" stroke-width="2" stroke-linejoin="round"/></svg>
+  <div class="p val amber right" id="bus" style="left:200px;top:882px;width:111px"></div>
+
+  <!-- Радар -->
+  <img class="p" id="radar" src="assets/radar.svg" alt="" style="left:489px;top:349px">
+  <img class="p scr" src="assets/radar1.svg" alt="" style="left:489px;top:349px">
+  <img class="p scr" src="assets/radar2.svg" alt="" style="left:489px;top:349px">
+  <img class="p scr" src="assets/radar3.svg" alt="" style="left:489px;top:349px">
+  <img class="p scr" src="assets/radar4.svg" alt="" style="left:489px;top:349px">
+  <img class="p scr" src="assets/radar5.svg" alt="" style="left:489px;top:349px">
+  <img class="p scr" src="assets/radar6.svg" alt="" style="left:489px;top:349px">
+  <img class="p" id="sweep" src="assets/Radar_sweep.svg" alt="" style="left:530px;top:385px">
+  <img class="p" id="track" src="assets/VGR_01_tracking.svg" alt="" style="left:876px;top:517px">
+
+  <div class="p val green" id="azi" style="left:400px;top:434px">061°</div>
+  <div class="p val" style="left:400px;top:508px">12 ОБ/МИН</div>
+  <div class="p val" style="left:400px;top:582px">200 А.Е.</div>
+  <div class="p val" style="left:1056px;top:582px">X / 8.4</div>
+
+  <!-- Настройка приёмника: шкалы, ручки, табло значений -->
+  <div class="knob" id="k0" tabindex="0" role="slider" aria-label="Частота" style="left:1198px;top:398px">
+    <img class="p" src="assets/scale-off.svg" alt="" style="left:0;top:0">
+    <img class="p son" src="assets/scale-on.svg" alt="" style="left:0;top:0">
+    <img class="p pot" src="assets/potentiometer.svg" alt="" style="left:5px;top:4.5px">
+  </div>
+  <div class="knob" id="k1" tabindex="0" role="slider" aria-label="Восприимчивость" style="left:1317px;top:398px">
+    <img class="p" src="assets/scale-off.svg" alt="" style="left:0;top:0">
+    <img class="p son" src="assets/scale-on.svg" alt="" style="left:0;top:0">
+    <img class="p pot" src="assets/potentiometer.svg" alt="" style="left:5px;top:4.5px">
+  </div>
+  <div class="knob" id="k2" tabindex="0" role="slider" aria-label="Дистанция" style="left:1198px;top:596px">
+    <img class="p" src="assets/scale-off.svg" alt="" style="left:0;top:0">
+    <img class="p son" src="assets/scale-on.svg" alt="" style="left:0;top:0">
+    <img class="p pot" src="assets/potentiometer.svg" alt="" style="left:5px;top:4.5px">
+  </div>
+  <div class="knob" id="k3" tabindex="0" role="slider" aria-label="Затухание" style="left:1317px;top:596px">
+    <img class="p" src="assets/scale-off.svg" alt="" style="left:0;top:0">
+    <img class="p son" src="assets/scale-on.svg" alt="" style="left:0;top:0">
+    <img class="p pot" src="assets/potentiometer.svg" alt="" style="left:5px;top:4.5px">
+  </div>
+  <div class="p val amber ctr" id="r0" style="left:1213px;top:521px;width:88px"></div>
+  <div class="p val amber ctr" id="r1" style="left:1332px;top:521px;width:88px"></div>
+  <div class="p val amber ctr" id="r2" style="left:1213px;top:719px;width:88px"></div>
+  <div class="p val amber ctr" id="r3" style="left:1332px;top:719px;width:88px"></div>
+
+  <!-- Стерео-индикатор уровня -->
+  <img class="p" src="assets/Stereo-LED-meter-pocket-off.svg" alt="" style="left:1451.6px;top:421.6px">
+  <img class="p" id="mL" src="assets/Stereo-LED-meter-pocket-on.svg" alt="" style="left:1451.6px;top:421.6px">
+  <img class="p" id="mR" src="assets/Stereo-LED-meter-pocket-on.svg" alt="" style="left:1451.6px;top:421.6px">
+
+  <!-- Выходная телеметрия -->
+  <div class="p val amber right" id="pk" style="left:1300px;top:828px;width:186px"></div>
+  <div class="p val amber right" id="cap" style="left:1300px;top:855px;width:220px">ЕСТЬ</div>
+  <div class="p val amber right" id="nz" style="left:1300px;top:882px;width:186px"></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
